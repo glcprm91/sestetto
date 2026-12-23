@@ -15,7 +15,7 @@ Le sei rotazioni della pallavolo in ricezione, attacco, battuta e difesa, con i 
 - **Spostare un giocatore**: lo si seleziona sul campo e compare il suo range. In base, ricezione e battuta è l'area in cui non commette fallo di posizione rispetto ai compagni vicini; a palla in gioco è un cerchio attorno alla posizione dello schema, con raggio regolabile da 1 a 6 metri. Lo spostamento vale per quella squadra, rotazione e momento, e si annulla con «Riporta allo schema». I limiti si possono disattivare dalla sezione Vista: in quel caso un fallo di posizione viene segnalato.
 - **Falli di posizione**: le coppie di giocatori vincolate vengono collegate in verde o in rosso.
 - **Pavimento del campo**: arancio e blu, arancio e verde oppure parquet, dalla sezione Vista.
-- **Tema del sito**: chiaro, scuro o automatico (segue il dispositivo), dalla sezione Vista. L'immagine PNG e la stampa non cambiano.
+- **Tema del sito**: chiaro (di partenza), scuro o automatico (segue il dispositivo), dalla sezione Vista. L'immagine PNG e la stampa non cambiano.
 - **Appunti** per ogni rotazione, vista con tutte e sei le rotazioni, stampa, immagine PNG e link per passare la squadra a qualcun altro.
 
 Non c'è un server: squadre, nomi e posizioni restano nel browser di chi usa il sito (`localStorage`).

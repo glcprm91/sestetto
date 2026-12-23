@@ -1,11 +1,11 @@
 @import '@fontsource-variable/archivo/wdth.css';
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 }
 
-:root[data-tema='chiaro'] {
-  color-scheme: light;
+:root[data-tema='dispositivo'] {
+  color-scheme: light dark;
 }
 
 :root[data-tema='scuro'] {

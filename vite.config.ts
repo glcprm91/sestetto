@@ -74,7 +74,6 @@ function sitePlugin(env: Record<string, string>): Plugin {
           .replaceAll('__SITE_DESCRIPTION__', escapeHtml(SITE.description))
           .replaceAll('__SITE_LOCALE__', SITE.locale)
           .replaceAll('__THEME_COLOR__', SITE.themeColor)
-          .replaceAll('__THEME_COLOR_DARK__', SITE.themeColorDark)
           .replace('<!--tema-->', () => `<script>${themeBootScript(SITE.themeColor, SITE.themeColorDark)}</script>`)
           .replaceAll('__OWNER__', escapeHtml(owner))
           .replaceAll('__CONTACT__', contactHtml(contact))

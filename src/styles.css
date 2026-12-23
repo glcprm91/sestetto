@@ -1,7 +1,7 @@
-/* Ogni colore ha due valori: tema chiaro, tema scuro. Di base decide il dispositivo; chi sceglie dalla sezione
-   Vista mette `data-tema` su <html> (vedi src/state/appearance.ts). */
+/* Ogni colore ha due valori: tema chiaro, tema scuro. Si parte dal chiaro; la scelta fatta nella sezione Vista
+   mette `data-tema` su <html> (vedi src/state/appearance.ts). */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --bg: light-dark(#eef0f3, #12161d);
   --panel: light-dark(#ffffff, #1c222c);
   --panel-2: light-dark(#f3f5f8, #252d39);
@@ -28,8 +28,8 @@
   --font: 'Archivo Variable', 'Arial Narrow', Arial, sans-serif;
 }
 
-:root[data-tema='chiaro'] {
-  color-scheme: light;
+:root[data-tema='dispositivo'] {
+  color-scheme: light dark;
 }
 
 :root[data-tema='scuro'] {

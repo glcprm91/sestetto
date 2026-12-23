@@ -21,24 +21,32 @@ afterEach(() => vi.unstubAllGlobals());
 describe('tema del sito', () => {
   it('scarta i valori sconosciuti', () => {
     expect(sanitizeTheme('scuro')).toBe('scuro');
-    expect(sanitizeTheme('blu')).toBe('auto');
-    expect(sanitizeTheme(undefined)).toBe('auto');
+    expect(sanitizeTheme('dispositivo')).toBe('dispositivo');
+    expect(sanitizeTheme('blu')).toBe('chiaro');
+    expect(sanitizeTheme(undefined)).toBe('chiaro');
   });
 
-  it('in automatico lascia decidere al dispositivo', () => {
+  it('scuro vale sempre, in automatico decide il dispositivo', () => {
     const page = fakePage(null);
     applyTheme('scuro', '#fff', '#000');
     expect(page.theme()).toBe('scuro');
     expect(page.colors()).toEqual(['#000', '#000']);
-    applyTheme('auto', '#fff', '#000');
-    expect(page.theme()).toBeUndefined();
+    applyTheme('dispositivo', '#fff', '#000');
+    expect(page.theme()).toBe('dispositivo');
     expect(page.colors()).toEqual(['#fff', '#000']);
   });
 
   it('lo script in testa alla pagina applica la scelta salvata', () => {
-    const page = fakePage(JSON.stringify({ settings: { theme: 'chiaro' } }));
+    const page = fakePage(JSON.stringify({ settings: { theme: 'scuro' } }));
     new Function(themeBootScript('#fff', '#000'))();
-    expect(page.theme()).toBe('chiaro');
+    expect(page.theme()).toBe('scuro');
+    expect(page.colors()).toEqual(['#000', '#000']);
+  });
+
+  it('senza una scelta resta chiaro, anche se il dispositivo è scuro', () => {
+    const page = fakePage(null);
+    applyTheme(undefined, '#fff', '#000');
+    expect(page.theme()).toBeUndefined();
     expect(page.colors()).toEqual(['#fff', '#fff']);
   });
 

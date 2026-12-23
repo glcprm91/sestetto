@@ -1,7 +1,7 @@
 import { clampRadius, RADIUS_LIMITS } from '../domain/range';
 import { clampPoint, createTeam, sanitizeTeam } from '../domain/team';
 import type { PlayerId, PlayerInfo, Point, Team } from '../domain/types';
-import { sanitizeTheme, STORAGE_KEY, type ThemeId } from './appearance';
+import { DEFAULT_THEME, sanitizeTheme, STORAGE_KEY, type ThemeId } from './appearance';
 import { DEFAULT_FLOOR, FLOOR_IDS, type FloorId } from '../theme';
 
 export interface Settings {
@@ -17,7 +17,7 @@ export interface Settings {
   moveRadius: number;
   /** Colori del pavimento. */
   floor: FloorId;
-  /** Tema del sito: chiaro, scuro o come il dispositivo. */
+  /** Tema del sito: chiaro (di partenza), scuro o come il dispositivo. */
   theme: ThemeId;
 }
 
@@ -49,7 +49,7 @@ const DEFAULT_SETTINGS: Settings = {
   limitMoves: true,
   moveRadius: RADIUS_LIMITS.initial,
   floor: DEFAULT_FLOOR,
-  theme: 'auto',
+  theme: DEFAULT_THEME,
 };
 
 export function initialState(): AppState {

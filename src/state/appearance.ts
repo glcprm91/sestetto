@@ -1,17 +1,19 @@
 /** Chiave della memoria del browser: la leggono l'app e lo script in testa alle pagine. */
 export const STORAGE_KEY = 'sestetto:v1';
 
-/** Tema del sito. «auto» segue l'impostazione del dispositivo. */
-export type ThemeId = 'auto' | 'chiaro' | 'scuro';
+/** Tema del sito. Si parte dal chiaro; «dispositivo» segue l'impostazione del telefono o del computer. */
+export type ThemeId = 'chiaro' | 'scuro' | 'dispositivo';
+
+export const DEFAULT_THEME: ThemeId = 'chiaro';
 
 export const THEMES: { value: ThemeId; label: string }[] = [
-  { value: 'auto', label: 'Automatico' },
   { value: 'chiaro', label: 'Chiaro' },
   { value: 'scuro', label: 'Scuro' },
+  { value: 'dispositivo', label: 'Automatico' },
 ];
 
 export function sanitizeTheme(value: unknown): ThemeId {
-  return value === 'chiaro' || value === 'scuro' ? value : 'auto';
+  return value === 'scuro' || value === 'dispositivo' ? value : DEFAULT_THEME;
 }
 
 /**
@@ -20,11 +22,11 @@ export function sanitizeTheme(value: unknown): ThemeId {
  */
 export function applyTheme(theme: unknown, light: string, dark: string): void {
   const root = document.documentElement;
-  const forced = theme === 'chiaro' || theme === 'scuro' ? theme : null;
-  if (forced) root.setAttribute('data-tema', forced);
+  // Senza attributo vale il tema chiaro.
+  if (theme === 'scuro' || theme === 'dispositivo') root.setAttribute('data-tema', theme);
   else root.removeAttribute('data-tema');
   document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
-    const isDark = forced ? forced === 'scuro' : (meta.getAttribute('media') ?? '').includes('dark');
+    const isDark = theme === 'scuro' || (theme === 'dispositivo' && (meta.getAttribute('media') ?? '').includes('dark'));
     meta.setAttribute('content', isDark ? dark : light);
   });
 }
