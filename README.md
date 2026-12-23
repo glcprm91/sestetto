@@ -15,13 +15,14 @@ Le sei rotazioni della pallavolo in ricezione, attacco, battuta e difesa, con i 
 - **Spostare un giocatore**: lo si seleziona sul campo e compare il suo range. In base, ricezione e battuta è l'area in cui non commette fallo di posizione rispetto ai compagni vicini; a palla in gioco è un cerchio attorno alla posizione dello schema, con raggio regolabile da 1 a 6 metri. Lo spostamento vale per quella squadra, rotazione e momento, e si annulla con «Riporta allo schema». I limiti si possono disattivare dalla sezione Vista: in quel caso un fallo di posizione viene segnalato.
 - **Falli di posizione**: le coppie di giocatori vincolate vengono collegate in verde o in rosso.
 - **Pavimento del campo**: arancio e blu, arancio e verde oppure parquet, dalla sezione Vista.
+- **Tema del sito**: chiaro, scuro o automatico (segue il dispositivo), dalla sezione Vista. L'immagine PNG e la stampa non cambiano.
 - **Appunti** per ogni rotazione, vista con tutte e sei le rotazioni, stampa, immagine PNG e link per passare la squadra a qualcun altro.
 
 Non c'è un server: squadre, nomi e posizioni restano nel browser di chi usa il sito (`localStorage`).
 
 ## Logo
 
-Il simbolo mostra sei giocatori che ruotano in senso orario sotto la rete; il pallino giallo è il palleggiatore in posto 1. I file sono in `brand/` (simbolo, logo per sfondi chiari e scuri, in SVG e PNG); favicon, icone per telefono e immagine per i social sono in `public/`.
+Il simbolo mostra sei giocatori che ruotano in senso orario sotto la rete, sul campo arancio; il pallino giallo è il palleggiatore in posto 1. I file sono in `brand/` (simbolo, logo per sfondi chiari e scuri, in SVG e PNG); favicon, icone per telefono e immagine per i social sono in `public/`.
 
 ## Motori di ricerca
 
@@ -72,6 +73,7 @@ Ogni push sul ramo principale ripubblica il sito.
 | Titolo, descrizione e indirizzo del sito | `site.config.ts` |
 | Guida testuale sotto il campo | `src/components/Guide.tsx` |
 | Banner dei cookie e Google Analytics | `src/components/CookieBanner.tsx`, `src/analytics/` |
+| Colori del sito, tema chiaro e scuro | `src/styles.css`, `src/page.css`, `src/state/appearance.ts` |
 | Disegno del campo | `src/components/Court.tsx` |
 
 Le coordinate sono in metri sulla propria metà campo: `x` da 0 (linea laterale sinistra) a 9, `y` da 0 (rete) a 9 (linea di fondo). Dopo ogni modifica alle posizioni conviene lanciare `npm test`: verifica che base, ricezione e battuta non contengano falli di posizione.

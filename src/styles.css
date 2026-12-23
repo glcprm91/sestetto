@@ -1,25 +1,39 @@
+/* Ogni colore ha due valori: tema chiaro, tema scuro. Di base decide il dispositivo; chi sceglie dalla sezione
+   Vista mette `data-tema` su <html> (vedi src/state/appearance.ts). */
 :root {
-  --bg: #eef0f3;
-  --panel: #ffffff;
-  --panel-2: #f3f5f8;
-  --field: #ffffff;
-  --line: #d3d9e1;
-  --line-strong: #aeb7c3;
-  --text: #172033;
-  --text-2: #3a4558;
-  --muted: #5a6579;
+  color-scheme: light dark;
+  --bg: light-dark(#eef0f3, #12161d);
+  --panel: light-dark(#ffffff, #1c222c);
+  --panel-2: light-dark(#f3f5f8, #252d39);
+  --field: light-dark(#ffffff, #171c25);
+  --line: light-dark(#d3d9e1, #343e4d);
+  --line-strong: light-dark(#aeb7c3, #536075);
+  --text: light-dark(#172033, #e9ecf1);
+  --text-2: light-dark(#3a4558, #c5ccd8);
+  --muted: light-dark(#5a6579, #9ca7b8);
+  --placeholder: light-dark(#8a93a3, #7a8699);
   --accent: #f5c518;
   --accent-hover: #ffd23a;
   --accent-ink: #1b1400;
-  --paper: #172033;
-  --paper-ink: #ffffff;
-  --focus: #172033;
-  --danger: #b42318;
-  --ok: #13743f;
-  --shadow: 0 1px 2px rgb(23 32 51 / 6%), 0 8px 24px rgb(23 32 51 / 8%);
+  /* Scelta attiva nei pulsanti: sempre il contrario dello sfondo. */
+  --paper: light-dark(#172033, #e9ecf1);
+  --paper-ink: light-dark(#ffffff, #12161d);
+  --focus: light-dark(#172033, #f5c518);
+  --danger: light-dark(#b42318, #ff9389);
+  --ok: light-dark(#13743f, #5fd394);
+  --shadow: 0 1px 2px light-dark(rgb(23 32 51 / 6%), rgb(0 0 0 / 30%)), 0 8px 24px light-dark(rgb(23 32 51 / 8%), rgb(0 0 0 / 25%));
+  --court-shadow: light-dark(rgb(23 32 51 / 18%), rgb(0 0 0 / 45%));
+  --float-shadow: light-dark(rgb(23 32 51 / 24%), rgb(0 0 0 / 60%));
   --radius: 10px;
   --font: 'Archivo Variable', 'Arial Narrow', Arial, sans-serif;
+}
+
+:root[data-tema='chiaro'] {
   color-scheme: light;
+}
+
+:root[data-tema='scuro'] {
+  color-scheme: dark;
 }
 
 *,
@@ -227,7 +241,7 @@ textarea {
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 10px 22px rgb(23 32 51 / 18%));
+  filter: drop-shadow(0 10px 22px var(--court-shadow));
   user-select: none;
   -webkit-user-select: none;
 }
@@ -447,7 +461,7 @@ textarea {
 }
 
 .input::placeholder {
-  color: #8a93a3;
+  color: var(--placeholder);
 }
 
 textarea.input {
@@ -684,7 +698,7 @@ textarea.input {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--panel)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath d='M2.5 6 6 2.5 9.5 6M2.5 10 6 13.5 9.5 10' fill='none' stroke='%23172033' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath d='M2.5 6 6 2.5 9.5 6M2.5 10 6 13.5 9.5 10' fill='none' stroke='%237a8699' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
     no-repeat right 12px center / 10px;
   font-weight: 600;
   text-overflow: ellipsis;
@@ -866,7 +880,7 @@ textarea.input {
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--panel);
-  box-shadow: 0 12px 40px rgb(23 32 51 / 22%);
+  box-shadow: 0 12px 40px var(--float-shadow);
 }
 
 .cookie h2 {
@@ -925,7 +939,7 @@ textarea.input {
   background: var(--paper);
   color: var(--paper-ink);
   font-weight: 600;
-  box-shadow: 0 6px 24px rgb(23 32 51 / 30%);
+  box-shadow: 0 6px 24px var(--float-shadow);
 }
 
 /* Telefoni stretti --------------------------------------------------------- */
@@ -964,7 +978,9 @@ textarea.input {
 /* Stampa: solo il campo, su carta bianca --------------------------------- */
 
 @media print {
-  :root {
+  /* Sulla carta si usa sempre il tema chiaro. */
+  :root,
+  :root[data-tema] {
     color-scheme: light;
   }
 

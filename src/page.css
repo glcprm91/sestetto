@@ -1,13 +1,21 @@
 @import '@fontsource-variable/archivo/wdth.css';
 
 :root {
+  color-scheme: light dark;
+}
+
+:root[data-tema='chiaro'] {
   color-scheme: light;
+}
+
+:root[data-tema='scuro'] {
+  color-scheme: dark;
 }
 
 body {
   margin: 0;
-  background: #eef0f3;
-  color: #172033;
+  background: light-dark(#eef0f3, #12161d);
+  color: light-dark(#172033, #e9ecf1);
   font: 400 17px/1.6 'Archivo Variable', Arial, sans-serif;
 }
 
@@ -50,17 +58,17 @@ p {
 }
 
 .page__date {
-  color: #5a6579;
+  color: light-dark(#5a6579, #9ca7b8);
   font-size: 0.94rem;
 }
 
 a {
-  color: #1d4f8c;
+  color: light-dark(#1d4f8c, #8fbdf0);
   text-underline-offset: 3px;
 }
 
 a:focus-visible {
-  outline: 2px solid #172033;
+  outline: 2px solid light-dark(#172033, #f5c518);
   outline-offset: 2px;
 }
 

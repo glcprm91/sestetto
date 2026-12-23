@@ -2,6 +2,7 @@ import react from '@vitejs/plugin-react';
 import { loadEnv, type Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import { resolveSiteUrl, SITE } from './site.config.ts';
+import { themeBootScript } from './src/state/appearance.ts';
 
 const escapeHtml = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -73,6 +74,8 @@ function sitePlugin(env: Record<string, string>): Plugin {
           .replaceAll('__SITE_DESCRIPTION__', escapeHtml(SITE.description))
           .replaceAll('__SITE_LOCALE__', SITE.locale)
           .replaceAll('__THEME_COLOR__', SITE.themeColor)
+          .replaceAll('__THEME_COLOR_DARK__', SITE.themeColorDark)
+          .replace('<!--tema-->', () => `<script>${themeBootScript(SITE.themeColor, SITE.themeColorDark)}</script>`)
           .replaceAll('__OWNER__', escapeHtml(owner))
           .replaceAll('__CONTACT__', contactHtml(contact))
           .replace('<!--dati-strutturati-->', `<script type="application/ld+json">${structured.replace(/</g, '\\u003c')}</script>`)

@@ -17,6 +17,7 @@ import { buildScene } from './domain/scene';
 import { displayName } from './domain/team';
 import { PHASES, type AttackFrom, type PhaseId, type PlayerId, type Point, type Rotation, type SceneContext, type Situation } from './domain/types';
 import { downloadPng } from './export/png';
+import { applyTheme, THEMES } from './state/appearance';
 import { shareUrl, teamFromHash } from './state/share';
 import { activeTeam, loadState, reducer, saveState } from './state/store';
 import { SITE } from '../site.config';
@@ -74,6 +75,8 @@ export default function App() {
   );
 
   useEffect(() => saveState(state), [state]);
+
+  useEffect(() => applyTheme(settings.theme, SITE.themeColor, SITE.themeColorDark), [settings.theme]);
 
   // Una squadra arrivata con un link condiviso viene aggiunta alle proprie.
   useEffect(() => {
@@ -350,6 +353,12 @@ export default function App() {
 
           <section className="section" aria-labelledby="view-title">
             <h2 id="view-title">Vista</h2>
+            <Segmented
+              label="Tema del sito"
+              value={settings.theme}
+              onChange={(theme) => dispatch({ type: 'settings/patch', patch: { theme } })}
+              options={THEMES}
+            />
             <Segmented
               label="Pavimento del campo"
               value={settings.floor}

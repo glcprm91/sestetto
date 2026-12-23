@@ -1,6 +1,7 @@
 import { clampRadius, RADIUS_LIMITS } from '../domain/range';
 import { clampPoint, createTeam, sanitizeTeam } from '../domain/team';
 import type { PlayerId, PlayerInfo, Point, Team } from '../domain/types';
+import { sanitizeTheme, STORAGE_KEY, type ThemeId } from './appearance';
 import { DEFAULT_FLOOR, FLOOR_IDS, type FloorId } from '../theme';
 
 export interface Settings {
@@ -16,6 +17,8 @@ export interface Settings {
   moveRadius: number;
   /** Colori del pavimento. */
   floor: FloorId;
+  /** Tema del sito: chiaro, scuro o come il dispositivo. */
+  theme: ThemeId;
 }
 
 export interface AppState {
@@ -38,8 +41,6 @@ export type Action =
   | { type: 'note/set'; key: string; text: string }
   | { type: 'settings/patch'; patch: Partial<Settings> };
 
-const STORAGE_KEY = 'sestetto:v1';
-
 const DEFAULT_SETTINGS: Settings = {
   colorMode: 'ruolo',
   badge: 'ruolo',
@@ -48,6 +49,7 @@ const DEFAULT_SETTINGS: Settings = {
   limitMoves: true,
   moveRadius: RADIUS_LIMITS.initial,
   floor: DEFAULT_FLOOR,
+  theme: 'auto',
 };
 
 export function initialState(): AppState {
@@ -78,6 +80,7 @@ export function loadState(): AppState {
         limitMoves: saved.limitMoves !== false,
         moveRadius: clampRadius(typeof saved.moveRadius === 'number' ? saved.moveRadius : RADIUS_LIMITS.initial),
         floor: FLOOR_IDS.includes(saved.floor as FloorId) ? (saved.floor as FloorId) : DEFAULT_FLOOR,
+        theme: sanitizeTheme(saved.theme),
       },
     };
   } catch {
