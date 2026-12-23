@@ -1,19 +1,25 @@
 :root {
-  --bg: #0f1b31;
-  --panel: #17263f;
-  --panel-2: #1d3050;
-  --line: #2a3c5e;
-  --text: #e9eef6;
-  --muted: #9fb0cc;
+  --bg: #eef0f3;
+  --panel: #ffffff;
+  --panel-2: #f3f5f8;
+  --field: #ffffff;
+  --line: #d3d9e1;
+  --line-strong: #aeb7c3;
+  --text: #172033;
+  --text-2: #3a4558;
+  --muted: #5a6579;
   --accent: #f5c518;
+  --accent-hover: #ffd23a;
   --accent-ink: #1b1400;
-  --paper: #e9eef6;
-  --paper-ink: #0f1b31;
-  --danger: #ff8d8d;
-  --ok: #6be39a;
+  --paper: #172033;
+  --paper-ink: #ffffff;
+  --focus: #172033;
+  --danger: #b42318;
+  --ok: #13743f;
+  --shadow: 0 1px 2px rgb(23 32 51 / 6%), 0 8px 24px rgb(23 32 51 / 8%);
   --radius: 10px;
   --font: 'Archivo Variable', 'Arial Narrow', Arial, sans-serif;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 *,
@@ -64,7 +70,7 @@ textarea {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -221,6 +227,7 @@ textarea {
   display: block;
   width: 100%;
   height: auto;
+  filter: drop-shadow(0 10px 22px rgb(23 32 51 / 18%));
   user-select: none;
   -webkit-user-select: none;
 }
@@ -300,8 +307,9 @@ textarea {
   display: grid;
   gap: 10px;
   padding: 12px;
-  border: 1px dashed var(--accent);
+  border: 1px dashed var(--line-strong);
   border-radius: var(--radius);
+  background: var(--panel);
   font-size: 0.94rem;
 }
 
@@ -379,10 +387,11 @@ textarea {
   background: var(--accent);
   color: var(--accent-ink);
   font-weight: 700;
+  box-shadow: 0 1px 0 rgb(23 32 51 / 18%);
 }
 
 .btn--primary:hover:not(:disabled) {
-  background: #ffd53d;
+  background: var(--accent-hover);
 }
 
 .btn--danger {
@@ -430,11 +439,15 @@ textarea {
   padding: 9px 12px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: #0b1528;
+  background: var(--field);
+}
+
+.input:hover {
+  border-color: var(--line-strong);
 }
 
 .input::placeholder {
-  color: #6f83a6;
+  color: #8a93a3;
 }
 
 textarea.input {
@@ -450,7 +463,7 @@ textarea.input {
   padding: 4px;
   border: 1px solid var(--line);
   border-radius: calc(var(--radius) + 2px);
-  background: #0b1528;
+  background: var(--panel-2);
 }
 
 .segmented__item {
@@ -509,7 +522,7 @@ textarea.input {
   width: 46px;
   height: 28px;
   border-radius: 999px;
-  background: var(--line);
+  background: var(--line-strong);
   transition: background 150ms;
 }
 
@@ -522,6 +535,7 @@ textarea.input {
   height: 22px;
   border-radius: 50%;
   background: #fff;
+  box-shadow: 0 1px 3px rgb(23 32 51 / 30%);
   transition: transform 150ms;
 }
 
@@ -534,7 +548,7 @@ textarea.input {
 }
 
 .switch input:focus-visible + .switch__track {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -670,7 +684,7 @@ textarea.input {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--panel)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath d='M2.5 6 6 2.5 9.5 6M2.5 10 6 13.5 9.5 10' fill='none' stroke='%23e9eef6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath d='M2.5 6 6 2.5 9.5 6M2.5 10 6 13.5 9.5 10' fill='none' stroke='%23172033' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
     no-repeat right 12px center / 10px;
   font-weight: 600;
   text-overflow: ellipsis;
@@ -731,7 +745,7 @@ textarea.input {
   width: 36px;
   min-height: 42px;
   border: 0;
-  background: #0b1528;
+  background: var(--field);
   color: var(--muted);
   font-weight: 800;
   font-stretch: 70%;
@@ -808,7 +822,7 @@ textarea.input {
 
 .guide p {
   max-width: 62ch;
-  color: #c7d3e6;
+  color: var(--text-2);
   line-height: 1.55;
 }
 
@@ -820,8 +834,9 @@ textarea.input {
   max-width: calc(62ch + 40px);
   margin-top: 18px;
   padding: 16px 18px;
-  border-left: 3px solid var(--accent);
+  border-left: 4px solid var(--accent);
   background: var(--panel);
+  box-shadow: var(--shadow);
   border-radius: 0 var(--radius) var(--radius) 0;
 }
 
@@ -851,7 +866,7 @@ textarea.input {
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--panel);
-  box-shadow: 0 12px 40px rgb(0 0 0 / 45%);
+  box-shadow: 0 12px 40px rgb(23 32 51 / 22%);
 }
 
 .cookie h2 {
@@ -860,7 +875,7 @@ textarea.input {
 }
 
 .cookie p {
-  color: #c7d3e6;
+  color: var(--text-2);
   font-size: 0.94rem;
 }
 
@@ -910,7 +925,7 @@ textarea.input {
   background: var(--paper);
   color: var(--paper-ink);
   font-weight: 600;
-  box-shadow: 0 6px 24px rgb(0 0 0 / 35%);
+  box-shadow: 0 6px 24px rgb(23 32 51 / 30%);
 }
 
 /* Telefoni stretti --------------------------------------------------------- */
@@ -992,6 +1007,10 @@ textarea.input {
 
   .status {
     color: #333;
+  }
+
+  .court {
+    filter: none;
   }
 
   .court,

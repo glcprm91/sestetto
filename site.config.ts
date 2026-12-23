@@ -16,7 +16,7 @@ export const SITE = {
   fallbackUrl: 'https://sestetto.app',
   lang: 'it',
   locale: 'it_IT',
-  themeColor: '#0F1B31',
+  themeColor: '#EEF0F3',
 } as const;
 
 /** Indirizzo pubblico senza barra finale. */

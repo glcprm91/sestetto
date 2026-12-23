@@ -1,6 +1,7 @@
 import { clampRadius, RADIUS_LIMITS } from '../domain/range';
 import { clampPoint, createTeam, sanitizeTeam } from '../domain/team';
 import type { PlayerId, PlayerInfo, Point, Team } from '../domain/types';
+import { DEFAULT_FLOOR, FLOOR_IDS, type FloorId } from '../theme';
 
 export interface Settings {
   /** Colore dei giocatori: per ruolo, oppure per genere (utile nel misto). */
@@ -13,6 +14,8 @@ export interface Settings {
   limitMoves: boolean;
   /** Raggio di spostamento a palla in gioco, in metri. */
   moveRadius: number;
+  /** Colori del pavimento. */
+  floor: FloorId;
 }
 
 export interface AppState {
@@ -44,6 +47,7 @@ const DEFAULT_SETTINGS: Settings = {
   showFaults: false,
   limitMoves: true,
   moveRadius: RADIUS_LIMITS.initial,
+  floor: DEFAULT_FLOOR,
 };
 
 export function initialState(): AppState {
@@ -73,6 +77,7 @@ export function loadState(): AppState {
         showFaults: saved.showFaults === true,
         limitMoves: saved.limitMoves !== false,
         moveRadius: clampRadius(typeof saved.moveRadius === 'number' ? saved.moveRadius : RADIUS_LIMITS.initial),
+        floor: FLOOR_IDS.includes(saved.floor as FloorId) ? (saved.floor as FloorId) : DEFAULT_FLOOR,
       },
     };
   } catch {

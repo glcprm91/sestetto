@@ -5,7 +5,7 @@ import type { Scene } from '../domain/scene';
 import { clampPoint, displayName, FIELD_LIMITS } from '../domain/team';
 import { ROLE_META, type PlayerId, type Point, type Team, type Zone } from '../domain/types';
 import type { Settings } from '../state/store';
-import { COURT_COLORS, FONT_STACK, GENDER_COLORS, ROLE_COLORS, SETTER_RING, type BadgeStyle } from '../theme';
+import { courtPalette, FONT_STACK, GENDER_COLORS, ROLE_COLORS, SETTER_RING, type BadgeStyle, type CourtPalette } from '../theme';
 
 /** Unità SVG per metro. */
 const U = 100;
@@ -88,11 +88,11 @@ function badgeStyle(team: Team, id: PlayerId, settings: Settings): BadgeStyle {
   return ROLE_COLORS[ROLE_META[id].family];
 }
 
-function Ball({ x, y }: Point) {
+function Ball({ x, y, palette }: Point & { palette: CourtPalette }) {
   return (
     <g transform={`translate(${x} ${y})`}>
-      <circle r={25} fill={COURT_COLORS.ball} stroke={COURT_COLORS.ballLine} strokeWidth={4} />
-      <path d="M-22 -8 Q0 -18 22 -8 M-22 8 Q0 18 22 8 M0 -24 Q-10 0 0 24" fill="none" stroke={COURT_COLORS.ballLine} strokeWidth={3.5} />
+      <circle r={25} fill={palette.ball} stroke={palette.ballLine} strokeWidth={4} />
+      <path d="M-22 -8 Q0 -18 22 -8 M-22 8 Q0 18 22 8 M0 -24 Q-10 0 0 24" fill="none" stroke={palette.ballLine} strokeWidth={3.5} />
     </g>
   );
 }
@@ -105,6 +105,7 @@ export function Court({ team, scene, settings, caption, selection, svgRef }: Cou
   const lastDragEnd = useRef(0);
 
   const { positions, previous, court, checks, ctx } = scene;
+  const colors = courtPalette(settings.floor);
   const players = (Object.keys(positions) as PlayerId[]).sort();
   const selected = selection?.selected ?? null;
   const range = selected && positions[selected] ? (selection?.range ?? null) : null;
@@ -242,14 +243,22 @@ export function Court({ team, scene, settings, caption, selection, svgRef }: Cou
     >
       <defs>
         <marker id={`a${markerId}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-          <path d="M0 0 L10 5 L0 10 z" fill={COURT_COLORS.arrow} />
+          <path d="M0 0 L10 5 L0 10 z" fill={colors.arrow} />
         </marker>
         <marker id={`b${markerId}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
-          <path d="M0 0 L10 5 L0 10 z" fill={COURT_COLORS.ball} />
+          <path d="M0 0 L10 5 L0 10 z" fill={colors.ball} />
+        </marker>
+        <marker id={`d${markerId}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill={colors.ballLine} />
         </marker>
         <pattern id={`n${markerId}`} width="16" height="30" patternUnits="userSpaceOnUse">
-          <path d="M8 0 V30 M0 15 H16" stroke={COURT_COLORS.line} strokeWidth="2" opacity="0.45" />
+          <path d="M8 0 V30 M0 15 H16" stroke={colors.line} strokeWidth="2" opacity="0.5" />
         </pattern>
+        {colors.grain && (
+          <pattern id={`g${markerId}`} width="64" height="300" patternUnits="userSpaceOnUse">
+            <path d="M0 0 V300 M32 0 V300 M0 190 H32 M32 70 H64" stroke={colors.grain} strokeWidth="2" fill="none" opacity="0.45" />
+          </pattern>
+        )}
         <clipPath id={`c${markerId}`}>
           <rect
             x={FIELD_LIMITS.minX * U}
@@ -260,29 +269,36 @@ export function Court({ team, scene, settings, caption, selection, svgRef }: Cou
         </clipPath>
       </defs>
 
-      <rect x={VIEWBOX.x} y={VIEWBOX.y} width={VIEWBOX.w} height={VIEWBOX.h} rx={28} fill={COURT_COLORS.freeZone} />
-      <rect x={0} y={0} width={900} height={900} fill={COURT_COLORS.court} />
+      <rect x={VIEWBOX.x} y={VIEWBOX.y} width={VIEWBOX.w} height={VIEWBOX.h} rx={28} fill={colors.freeZone} />
+      <rect x={0} y={0} width={900} height={900} fill={colors.court} />
+      {colors.grain && <rect x={VIEWBOX.x} y={VIEWBOX.y} width={VIEWBOX.w} height={VIEWBOX.h} rx={28} fill={`url(#g${markerId})`} />}
 
       {ZONE_LABELS.map(({ zone, x, y }) => (
-        <text key={zone} x={x} y={y} fontSize={84} fontWeight={800} fill={COURT_COLORS.zoneNumber} opacity={0.26} style={{ fontStretch: '68%' }}>
+        <text key={zone} x={x} y={y} fontSize={84} fontWeight={800} fill={colors.zoneNumber} opacity={colors.zoneNumberOpacity} style={{ fontStretch: '68%' }}>
           {zone}
         </text>
       ))}
 
-      <rect x={0} y={0} width={900} height={900} fill="none" stroke={COURT_COLORS.line} strokeWidth={7} />
-      <line x1={0} y1={300} x2={900} y2={300} stroke={COURT_COLORS.line} strokeWidth={6} />
-      <path d="M-58 300 H-14 M914 300 H958" stroke={COURT_COLORS.line} strokeWidth={6} strokeDasharray="12 10" />
+      {colors.lineEdge && (
+        <g stroke={colors.lineEdge} opacity={0.55} fill="none">
+          <rect x={0} y={0} width={900} height={900} strokeWidth={11} />
+          <line x1={0} y1={300} x2={900} y2={300} strokeWidth={10} />
+        </g>
+      )}
+      <rect x={0} y={0} width={900} height={900} fill="none" stroke={colors.line} strokeWidth={7} />
+      <line x1={0} y1={300} x2={900} y2={300} stroke={colors.line} strokeWidth={6} />
+      <path d="M-58 300 H-14 M914 300 H958" stroke={colors.line} strokeWidth={6} strokeDasharray="12 10" />
 
       {/* Rete */}
       <rect x={-34} y={-36} width={968} height={30} fill={`url(#n${markerId})`} />
-      <line x1={-40} y1={-36} x2={940} y2={-36} stroke={COURT_COLORS.line} strokeWidth={8} strokeLinecap="round" />
-      <text x={938} y={-58} textAnchor="end" fontSize={30} fontWeight={500} fill={COURT_COLORS.caption} style={{ fontStretch: '88%' }}>
+      <line x1={-40} y1={-36} x2={940} y2={-36} stroke={colors.line} strokeWidth={8} strokeLinecap="round" />
+      <text x={938} y={-58} textAnchor="end" fontSize={30} fontWeight={500} fill={colors.caption} style={{ fontStretch: '88%' }}>
         Rete
       </text>
-      <text x={-38} y={-58} fontSize={30} fontWeight={700} fill={COURT_COLORS.caption} style={{ fontStretch: '80%' }}>
+      <text x={-38} y={-58} fontSize={30} fontWeight={700} fill={colors.caption} style={{ fontStretch: '80%' }}>
         {clip(team.name, 24)}
       </text>
-      <text x={-38} y={1066} fontSize={34} fontWeight={700} fill={COURT_COLORS.caption} style={{ fontStretch: '80%' }}>
+      <text x={-38} y={1066} fontSize={34} fontWeight={700} fill={colors.caption} style={{ fontStretch: '80%' }}>
         {caption}
       </text>
 
@@ -300,7 +316,7 @@ export function Court({ team, scene, settings, caption, selection, svgRef }: Cou
             <text y={9} textAnchor="middle" fontSize={25} fontWeight={800} fill={style.text} style={{ fontStretch: '70%' }}>
               {ROLE_META[id].code}
             </text>
-            <text x={44} y={10} fontSize={28} fontWeight={500} fill={COURT_COLORS.caption} style={{ fontStretch: '88%' }}>
+            <text x={44} y={10} fontSize={28} fontWeight={500} fill={colors.caption} style={{ fontStretch: '88%' }}>
               {named ? `${clip(named, 12)} in panchina` : 'in panchina'}
             </text>
           </g>
@@ -316,9 +332,9 @@ export function Court({ team, scene, settings, caption, selection, svgRef }: Cou
           width={(range.maxX - range.minX) * U}
           height={(range.maxY - range.minY) * U}
           rx={18}
-          fill={COURT_COLORS.range}
-          fillOpacity={0.26}
-          stroke={COURT_COLORS.range}
+          fill={colors.rangeFill}
+          fillOpacity={0.3}
+          stroke={colors.rangeStroke}
           strokeWidth={5}
           strokeDasharray="16 12"
         />
@@ -329,15 +345,15 @@ export function Court({ team, scene, settings, caption, selection, svgRef }: Cou
             cx={range.center.x * U}
             cy={range.center.y * U}
             r={range.radius * U}
-            fill={COURT_COLORS.range}
-            fillOpacity={0.24}
-            stroke={COURT_COLORS.range}
+            fill={colors.rangeFill}
+            fillOpacity={0.3}
+            stroke={colors.rangeStroke}
             strokeWidth={5}
             strokeDasharray="16 12"
           />
           <path
             d={`M${range.center.x * U - 16} ${range.center.y * U} h32 M${range.center.x * U} ${range.center.y * U - 16} v32`}
-            stroke={COURT_COLORS.range}
+            stroke={colors.rangeStroke}
             strokeWidth={5}
             strokeLinecap="round"
           />
@@ -349,23 +365,18 @@ export function Court({ team, scene, settings, caption, selection, svgRef }: Cou
         checks.map((check) => {
           const a = positions[check.a]!;
           const b = positions[check.b]!;
+          const width = check.ok ? 5 : 10;
+          // Il bordo chiaro sotto la linea la fa leggere su tutti i pavimenti.
           return (
-            <line
-              key={`${check.a}-${check.b}`}
-              x1={a.x * U}
-              y1={a.y * U}
-              x2={b.x * U}
-              y2={b.y * U}
-              stroke={check.ok ? COURT_COLORS.ok : COURT_COLORS.fault}
-              strokeWidth={check.ok ? 5 : 11}
-              strokeLinecap="round"
-              opacity={check.ok ? 0.75 : 1}
-            />
+            <g key={`${check.a}-${check.b}`} opacity={check.ok ? 0.85 : 1} strokeLinecap="round">
+              <line x1={a.x * U} y1={a.y * U} x2={b.x * U} y2={b.y * U} stroke={colors.halo} strokeWidth={width + 6} />
+              <line x1={a.x * U} y1={a.y * U} x2={b.x * U} y2={b.y * U} stroke={check.ok ? colors.ok : colors.fault} strokeWidth={width} />
+            </g>
           );
         })}
 
       {arrows.map((arrow) => (
-        <circle key={`o${arrow.id}`} cx={arrow.x1} cy={arrow.y1} r={11} fill="none" stroke={COURT_COLORS.arrow} strokeWidth={4} opacity={0.6} />
+        <circle key={`o${arrow.id}`} cx={arrow.x1} cy={arrow.y1} r={11} fill="none" stroke={colors.arrow} strokeWidth={4} opacity={0.7} />
       ))}
       {arrows.map((arrow) => (
         <line
@@ -374,32 +385,36 @@ export function Court({ team, scene, settings, caption, selection, svgRef }: Cou
           y1={arrow.y1}
           x2={arrow.x2}
           y2={arrow.y2}
-          stroke={COURT_COLORS.arrow}
+          stroke={colors.arrow}
           strokeWidth={5}
           strokeDasharray="6 14"
           strokeLinecap="round"
-          opacity={0.6}
+          opacity={0.7}
           markerEnd={`url(#a${markerId})`}
         />
       ))}
 
       {attack && (
         <>
-          <line
-            x1={attack.x * U}
-            y1={attack.y * U + 34}
-            x2={(attack.x + (4.5 - attack.x) * 0.2) * U}
-            y2={attack.y * U + (ctx.attackFrom === 'freeball' ? 300 : 185)}
-            stroke={COURT_COLORS.ball}
-            strokeWidth={7}
-            strokeLinecap="round"
-            strokeDasharray={ctx.attackFrom === 'freeball' ? '4 18' : undefined}
-            markerEnd={`url(#b${markerId})`}
-          />
-          <Ball x={attack.x * U} y={attack.y * U} />
+          {/* Due passate: il contorno scuro e, sopra, la traiettoria gialla. */}
+          {(['edge', 'ball'] as const).map((layer) => (
+            <line
+              key={layer}
+              x1={attack.x * U}
+              y1={attack.y * U + 34}
+              x2={(attack.x + (4.5 - attack.x) * 0.2) * U}
+              y2={attack.y * U + (ctx.attackFrom === 'freeball' ? 300 : 185)}
+              stroke={layer === 'edge' ? colors.ballLine : colors.ball}
+              strokeWidth={layer === 'edge' ? 12 : 7}
+              strokeLinecap="round"
+              strokeDasharray={ctx.attackFrom === 'freeball' ? '4 18' : undefined}
+              markerEnd={`url(#${layer === 'edge' ? 'd' : 'b'}${markerId})`}
+            />
+          ))}
+          <Ball x={attack.x * U} y={attack.y * U} palette={colors} />
         </>
       )}
-      {server && <Ball x={server.x * U - 78} y={server.y * U - 30} />}
+      {server && <Ball x={server.x * U - 78} y={server.y * U - 30} palette={colors} />}
 
       {players.map((id) => {
         const point = positions[id]!;
@@ -442,7 +457,7 @@ export function Court({ team, scene, settings, caption, selection, svgRef }: Cou
                 className="player__ring"
                 r={BADGE_R + 13}
                 fill="none"
-                stroke={selected === id ? COURT_COLORS.range : COURT_COLORS.line}
+                stroke={selected === id ? colors.rangeStroke : colors.focusRing}
                 strokeWidth={selected === id ? 7 : 4}
                 data-export="skip"
               />
@@ -457,14 +472,27 @@ export function Court({ team, scene, settings, caption, selection, svgRef }: Cou
             </text>
             {label && (
               <g transform={`translate(${label.shift} 0)`}>
-                <rect x={-label.width / 2} y={58} width={label.width} height={46} rx={13} fill={COURT_COLORS.pill} opacity={0.94} />
-                <text y={92} textAnchor="middle" fontSize={34} fontWeight={600} fill={COURT_COLORS.pillText} style={{ fontStretch: '88%' }}>
+                <rect x={-label.width / 2} y={58} width={label.width} height={46} rx={13} fill={colors.pill} opacity={0.94} />
+                <text y={92} textAnchor="middle" fontSize={34} fontWeight={600} fill={colors.pillText} style={{ fontStretch: '88%' }}>
                   {label.text}
                 </text>
               </g>
             )}
             {replaced && (
-              <text x={label?.shift ?? 0} y={label ? 136 : 90} textAnchor="middle" fontSize={27} fontWeight={500} fill={COURT_COLORS.caption} style={{ fontStretch: '88%' }}>
+              <text
+                x={label?.shift ?? 0}
+                y={label ? 136 : 90}
+                textAnchor="middle"
+                fontSize={27}
+                fontWeight={600}
+                fill={colors.courtText}
+                stroke={colors.halo}
+                strokeWidth={5}
+                strokeOpacity={0.85}
+                strokeLinejoin="round"
+                paintOrder="stroke"
+                style={{ fontStretch: '88%' }}
+              >
                 {replaced}
               </text>
             )}

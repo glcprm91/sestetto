@@ -20,6 +20,7 @@ import { downloadPng } from './export/png';
 import { shareUrl, teamFromHash } from './state/share';
 import { activeTeam, loadState, reducer, saveState } from './state/store';
 import { SITE } from '../site.config';
+import { FLOOR_IDS, FLOORS } from './theme';
 
 const FREE: MoveRange = { kind: 'libero' };
 
@@ -28,9 +29,9 @@ function rangeText(range: MoveRange, limited: boolean): string {
   if (range.kind === 'area') {
     return range.reason === 'servizio'
       ? 'è al servizio: può battere da qualsiasi punto dietro la linea di fondo.'
-      : 'può stare in tutta l’area gialla senza fallo di posizione. I limiti sono i compagni vicini: se sposti loro, l’area cambia.';
+      : 'può stare in tutta l’area tratteggiata senza fallo di posizione. I limiti sono i compagni vicini: se sposti loro, l’area cambia.';
   }
-  if (range.kind === 'cerchio') return 'si sposta dentro il cerchio giallo, attorno al punto in cui lo mette lo schema.';
+  if (range.kind === 'cerchio') return 'si sposta dentro il cerchio tratteggiato, attorno al punto in cui lo mette lo schema.';
   return limited
     ? 'non ha un’area regolare, perché i compagni vicini sono già in fallo tra loro: sistemali e i limiti tornano.'
     : 'si sposta liberamente: i limiti sono disattivati.';
@@ -349,6 +350,12 @@ export default function App() {
 
           <section className="section" aria-labelledby="view-title">
             <h2 id="view-title">Vista</h2>
+            <Segmented
+              label="Pavimento del campo"
+              value={settings.floor}
+              onChange={(floor) => dispatch({ type: 'settings/patch', patch: { floor } })}
+              options={FLOOR_IDS.map((id) => ({ value: id, label: FLOORS[id].label }))}
+            />
             <Segmented
               label="Colori dei giocatori"
               value={settings.colorMode}

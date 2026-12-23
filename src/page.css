@@ -1,13 +1,13 @@
 @import '@fontsource-variable/archivo/wdth.css';
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
   margin: 0;
-  background: #0f1b31;
-  color: #e9eef6;
+  background: #eef0f3;
+  color: #172033;
   font: 400 17px/1.6 'Archivo Variable', Arial, sans-serif;
 }
 
@@ -50,17 +50,17 @@ p {
 }
 
 .page__date {
-  color: #9fb0cc;
+  color: #5a6579;
   font-size: 0.94rem;
 }
 
 a {
-  color: #f5c518;
+  color: #1d4f8c;
   text-underline-offset: 3px;
 }
 
 a:focus-visible {
-  outline: 2px solid #f5c518;
+  outline: 2px solid #172033;
   outline-offset: 2px;
 }
 
